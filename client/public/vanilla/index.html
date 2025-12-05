@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriSafe Mother - Offline Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">NM</div>
+                <div>
+                    <h1>NutriSafe Mother</h1>
+                    <p>Professional Maternal Intelligence</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="card">
+                    <h2>Patient Profile</h2>
+                    <form id="healthForm">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" id="name" placeholder="Jane Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Age (years)</label>
+                            <input type="number" id="age" value="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="weight" value="60" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hemoglobin (g/dL)</label>
+                            <input type="number" id="hemoglobin" value="12.5" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Trimester</label>
+                            <select id="trimester">
+                                <option value="1">1st (1-12w)</option>
+                                <option value="2">2nd (13-26w)</option>
+                                <option value="3">3rd (27w+)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Conditions</label>
+                            <select id="conditions">
+                                <option value="0">None</option>
+                                <option value="1">Gestational Diabetes</option>
+                                <option value="2">Hypertension</option>
+                                <option value="3">Anemia</option>
+                                <option value="4">Thyroid Disorders</option>
+                                <option value="5">Preeclampsia Risk</option>
+                                <option value="6">Multiple Gestation (Twins+)</option>
+                                <option value="7">Hyperemesis Gravidarum</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Analyze Health Status</button>
+                    </form>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Available Specialists</h3>
+                    <div id="doctorList"></div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Feature Importance</h3>
+                    <canvas id="featureChart"></canvas>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="stats-grid">
+                    <div class="stat-card" id="nutritionCard">
+                        <h3>Nutrition Status</h3>
+                        <div class="value" id="nutritionValue">--</div>
+                        <div class="label">KNN Prediction</div>
+                    </div>
+                    <div class="stat-card" id="riskCard">
+                        <h3>Risk Level</h3>
+                        <div class="value" id="riskValue">--</div>
+                        <div class="label">Naive Bayes Risk</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>BMI Estimate</h3>
+                        <div class="value" id="bmiValue">--</div>
+                        <div class="label">kg/m²</div>
+                    </div>
+                </div>
+
+                <div class="recommendations-card">
+                    <h3>Clinical Recommendations</h3>
+                    <div id="recommendationsContent"></div>
+                    <button id="downloadBtn" class="btn-outline">Download Clinical Report</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dataset.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
